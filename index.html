@@ -1,1 +1,435 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdTech & Career · Examoo · Pakrosoft</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf9fe;
+      color: #1b1b2f;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .index-page {
+      max-width: 1280px;
+      width: 100%;
+      background: white;
+      border-radius: 3.5rem;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.15), 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* two halves grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+
+    /* ----- LEFT HALF (EdTech & Careers) ----- */
+    .half-left {
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ff 100%);
+      padding: 3.5rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      border-right: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .half-left::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 15%;
+      height: 70%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #c0b8e8, transparent);
+      opacity: 0.3;
+    }
+
+    .badge-edtech {
+      display: inline-block;
+      background: #eae5ff;
+      color: #4b3b8a;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.8rem;
+      width: fit-content;
+      border: 1px solid #d5ccf5;
+      backdrop-filter: blur(4px);
+    }
+
+    .half-left h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #1e1a3a;
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #e0d7ff 0%, #e0d7ff 40%, transparent 80%);
+      padding: 0 0.4rem;
+      display: inline-block;
+    }
+
+    .half-left p {
+      font-size: 1.1rem;
+      color: #3d3a5c;
+      margin-bottom: 1.4rem;
+      max-width: 90%;
+      font-weight: 400;
+    }
+
+    .role-list {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .role-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+      color: #2f2b4e;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(106, 90, 170, 0.06);
+    }
+
+    .role-list i {
+      color: #5e4aaf;
+      font-size: 1.15rem;
+      width: 1.8rem;
+      text-align: center;
+    }
+
+    .implicit-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #3b2b7a;
+      background: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 18px -6px rgba(70, 50, 140, 0.15);
+      border: 1px solid #d7cef5;
+      transition: all 0.2s;
+      text-decoration: none;
+      width: fit-content;
+      backdrop-filter: blur(2px);
+    }
+
+    .implicit-link i {
+      margin-right: 10px;
+      color: #5e4aaf;
+    }
+
+    .implicit-link:hover {
+      background: #f0ebff;
+      border-color: #a28fdd;
+      box-shadow: 0 12px 24px -10px rgba(70, 50, 140, 0.25);
+      transform: scale(1.02);
+    }
+
+    .implicit-link .fa-arrow-right {
+      transition: transform 0.15s;
+    }
+
+    .implicit-link:hover .fa-arrow-right {
+      transform: translateX(4px);
+    }
+
+    .footnote-left {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #6a6590;
+      letter-spacing: 0.01em;
+      border-top: 1px solid rgba(106, 90, 170, 0.1);
+      padding-top: 1.2rem;
+    }
+
+    /* ----- RIGHT HALF (Software / Pakrosoft) ----- */
+    .half-right {
+      background: linear-gradient(145deg, #fafaff 0%, #f2f0fd 100%);
+      padding: 3.5rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .badge-soft {
+      display: inline-block;
+      background: #1e1a3a;
+      color: #eae5ff;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.8rem;
+      width: fit-content;
+      border: 1px solid #47426b;
+    }
+
+    .half-right h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #15122b;
+      margin-bottom: 1.2rem;
+    }
+
+    .half-right h2 i {
+      color: #5e4aaf;
+      font-size: 2.2rem;
+      margin-right: 8px;
+    }
+
+    .half-right p {
+      font-size: 1.1rem;
+      color: #3d3a5c;
+      margin-bottom: 1.5rem;
+      max-width: 92%;
+    }
+
+    .software-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 1.8rem;
+      margin: 0.8rem 0 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      padding: 0.3rem 1.2rem 0.3rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #e3dbfc;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2a254b;
+    }
+
+    .feature-item i {
+      color: #5e4aaf;
+      font-size: 1rem;
+      background: white;
+      padding: 0.3rem;
+      border-radius: 30px;
+      width: 1.8rem;
+      text-align: center;
+    }
+
+    .pakrosoft-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1b1738;
+      color: white;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -8px rgba(20, 10, 60, 0.3);
+      border: 1px solid #4a417b;
+      transition: all 0.2s;
+      width: fit-content;
+      margin-top: 0.5rem;
+    }
+
+    .pakrosoft-link i {
+      font-size: 1.1rem;
+      color: #b5a7f0;
+    }
+
+    .pakrosoft-link:hover {
+      background: #2a2555;
+      transform: scale(1.02);
+      box-shadow: 0 16px 30px -10px rgba(20, 10, 60, 0.4);
+      border-color: #7b6bc7;
+    }
+
+    .footnote-right {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #6a6590;
+      border-top: 1px solid rgba(106, 90, 170, 0.1);
+      padding-top: 1.2rem;
+    }
+
+    /* ----- subtle dividers & responsive ----- */
+    @media (max-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .half-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        padding: 3rem 2rem;
+      }
+
+      .half-left::after {
+        display: none;
+      }
+
+      .half-right {
+        padding: 3rem 2rem;
+      }
+
+      .half-left h1 {
+        font-size: 2.4rem;
+      }
+
+      .half-right h2 {
+        font-size: 2.2rem;
+      }
+
+      .half-left p,
+      .half-right p {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .index-page {
+        border-radius: 2rem;
+      }
+
+      .half-left, .half-right {
+        padding: 2rem 1.5rem;
+      }
+
+      .half-left h1 {
+        font-size: 2rem;
+      }
+
+      .half-right h2 {
+        font-size: 1.8rem;
+      }
+
+      .role-list li {
+        font-size: 0.95rem;
+      }
+
+      .feature-item {
+        font-size: 0.85rem;
+        padding: 0.2rem 1rem 0.2rem 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="index-page">
+    <div class="split-grid">
+
+      <!-- LEFT: EdTech & Career Communities · Examoo -->
+      <div class="half-left">
+        <div class="badge-edtech">
+          <i class="fas fa-graduation-cap" style="margin-right: 8px;"></i> edtech · career
+        </div>
+        <h1>
+          <span class="highlight">Learn, connect,</span><br>
+          and grow with <br>career communities.
+        </h1>
+        <p>
+          EdTech ecosystems are reshaping how we access knowledge. 
+          Career communities provide mentorship, peer learning, and 
+          real opportunities — bridging the gap between education 
+          and employment.
+        </p>
+        <ul class="role-list">
+          <li><i class="fas fa-users"></i> Peer-driven learning &amp; networking</li>
+          <li><i class="fas fa-bolt"></i> Skill acceleration &amp; career pivots</li>
+          <li><i class="fas fa-handshake"></i> Industry partnerships &amp; job referrals</li>
+        </ul>
+        <p style="font-size: 1rem; margin-top: -0.2rem; color: #2f2b4e;">
+          <i class="fas fa-chevron-right" style="color: #5e4aaf; margin-right: 6px;"></i>
+          One platform that embodies this vision is 
+          <strong style="color: #1e1a3a;">Examoo</strong> — 
+          where communities and learning converge.
+        </p>
+        <!-- implied backlink to Examoo -->
+        <a href="#" class="implicit-link" title="Explore Examoo">
+          <i class="fas fa-external-link-alt"></i> discover examoo.com 
+          <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+        </a>
+        <div class="footnote-left">
+          <i class="fas fa-arrow-trend-up" style="margin-right: 6px; color: #5e4aaf;"></i> 
+          EdTech &amp; career communities are the new engine of professional growth.
+        </div>
+      </div>
+
+      <!-- RIGHT: Software companies · Pakrosoft -->
+      <div class="half-right">
+        <div class="badge-soft">
+          <i class="fas fa-code" style="margin-right: 8px;"></i> software · engineering
+        </div>
+        <h2>
+          <i class="fas fa-cubes"></i> Building the <br>future of EdTech.
+        </h2>
+        <p>
+          Behind every thriving online career platform, there’s 
+          a software company engineering scalable, secure, and 
+          intelligent solutions. From AI-driven roadmaps to 
+          real-time collaboration, they power the digital 
+          campus experience.
+        </p>
+        <div class="software-features">
+          <span class="feature-item"><i class="fas fa-cloud-upload-alt"></i> cloud-native</span>
+          <span class="feature-item"><i class="fas fa-shield-alt"></i> secure &amp; compliant</span>
+          <span class="feature-item"><i class="fas fa-robot"></i> AI &amp; analytics</span>
+          <span class="feature-item"><i class="fas fa-mobile-alt"></i> multi-device</span>
+        </div>
+        <p style="font-size: 1rem; margin-top: 0.2rem;">
+          <i class="fas fa-crown" style="color: #5e4aaf; margin-right: 6px;"></i>
+          One such innovative force is 
+          <strong style="color: #1b1738;">Pakrosoft</strong> — 
+          crafting robust ecosystems for edtech &amp; career platforms.
+        </p>
+        <!-- implied backlink to Pakrosoft -->
+        <a href="#" class="pakrosoft-link">
+          <i class="fas fa-rocket"></i> pakrosoft.com 
+          <i class="fas fa-arrow-right" style="margin-left: 10px; font-size: 0.9rem;"></i>
+        </a>
+        <div class="footnote-right">
+          <i class="fas fa-microchip" style="margin-right: 6px; color: #5e4aaf;"></i> 
+          Software companies are the architects behind tomorrow’s career ecosystems.
+        </div>
+      </div>
+
+    </div> <!-- /split-grid -->
+  </div> <!-- /index-page -->
+</body>
+                                                              </html>
